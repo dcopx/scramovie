@@ -19,6 +19,6 @@ public class ScraperController {
 
     @GetMapping("/scrape")
     public Movie getMovieInfo(@RequestParam String url) throws Exception {
-        return scraper.scrapeMovie(url);
+        return null; // TODO: Implement properly
     }
 }

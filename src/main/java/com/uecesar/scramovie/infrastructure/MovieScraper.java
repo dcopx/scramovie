@@ -1,8 +1,9 @@
 package com.uecesar.scramovie.infrastructure;
 
-import com.uecesar.scramovie.domain.Movie;
+import com.uecesar.scramovie.domain.Content;
+import com.uecesar.scramovie.domain.Source;
 
 public interface MovieScraper {
-    boolean supports(String url);
-    Movie scrapeMovie(String url) throws Exception;
+    boolean supports(Source source);
+    Content scrapeContent(String url, Source source) throws Exception;
 }

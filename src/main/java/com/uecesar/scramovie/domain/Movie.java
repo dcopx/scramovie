@@ -1,12 +1,18 @@
 package com.uecesar.scramovie.domain;
 
-import lombok.Builder;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
+@Entity
+@DiscriminatorValue("MOVIE")
 @Data
-@Builder
-public class Movie {
-    private String title;
+@EqualsAndHashCode(callSuper = true)
+@ToString(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+public class Movie extends Content {
     private String videoUrl;
-    private String thumbnail;
+    private Integer duration;
 }

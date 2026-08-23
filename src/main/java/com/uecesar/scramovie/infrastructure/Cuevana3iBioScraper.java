@@ -1,6 +1,9 @@
 package com.uecesar.scramovie.infrastructure;
 
 import com.uecesar.scramovie.domain.Movie;
+import com.uecesar.scramovie.domain.Content;
+import com.uecesar.scramovie.domain.Source;
+
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -14,12 +17,12 @@ import java.util.regex.Pattern;
 public class Cuevana3iBioScraper implements MovieScraper {
 
     @Override
-    public boolean supports(String url) {
-        return url.contains("cuevana3i.bio");
+    public boolean supports(Source source) {
+        return source.getBaseUrl().contains("cuevana3i.bio");
     }
 
     @Override
-    public Movie scrapeMovie(String url) throws Exception {
+    public Content scrapeContent(String url, Source source) throws Exception {
         Document doc = Jsoup.connect(url)
                 .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
                 .get();

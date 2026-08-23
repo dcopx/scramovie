@@ -1,95 +1,70 @@
 package com.uecesar.scramovie.infrastructure;
 
-import com.uecesar.scramovie.domain.Movie;
+import com.uecesar.scramovie.domain.*;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
 import org.springframework.stereotype.Service;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
-public class JsoupMovieScraper {
+public class JsoupMovieScraper implements MovieScraper {
 
-    public Movie scrapeMovie(String url) throws Exception {
+    @Override
+    public boolean supports(Source source) {
+        return source.getBaseUrl() != null && !source.getBaseUrl().isEmpty();
+    }
+
+    @Override
+    public Content scrapeContent(String url, Source source) throws Exception {
         Document doc = Jsoup.connect(url)
                 .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
                 .get();
 
-        String title = doc.title();
-        String videoUrl = "";
-        String thumbnail = "";
+        String title = extractText(doc, source.getTitleSelector());
+        String description = extractText(doc, source.getDescriptionSelector());
+        String thumbnail = extractAttr(doc, source.getThumbnailSelector(), "src");
+        
+        String releaseYearStr = extractText(doc, source.getReleaseYearSelector());
+        Integer releaseYear = (releaseYearStr != null && releaseYearStr.matches("\\d+")) ? Integer.parseInt(releaseYearStr) : null;
 
-        // Try to find video URL from iframes, prioritizing absolute URLs
-        Elements iframes = doc.select("iframe");
-        for (Element iframe : iframes) {
-            String src = iframe.attr("abs:src"); // Get absolute URL
-            if (src != null && !src.isEmpty()) {
-                videoUrl = src;
-                break;
-            }
-            String dataSrc = iframe.attr("abs:data-src"); // Get absolute URL
-            if (dataSrc != null && !dataSrc.isEmpty()) {
-                videoUrl = dataSrc;
-                break;
-            }
-        }
+        Set<Genre> genres = extractEntities(doc, source.getGenresSelector(), name -> Genre.builder().name(name).build());
+        Set<Actor> actors = extractEntities(doc, source.getActorsSelector(), name -> Actor.builder().name(name).build());
 
-        // If videoUrl is still empty, try to find it in script tags
-        if (videoUrl.isEmpty()) {
-            Elements scriptElements = doc.select("script");
-            Pattern videoPattern = Pattern.compile("(https?://[^\\s\"']+\\.(mp4|m3u8|webm|avi|mov|flv|wmv|mkv)[^\\s\"']*)"); // Regex to find common video file URLs
-            Pattern playerSrcPattern = Pattern.compile("player\\.src\\(['\"](https?://[^\\s\"']+)['\"]\\)"); // Regex for player.src('url')
-            Pattern videoJsSrcPattern = Pattern.compile("src: ['\"](https?://[^\\s\"']+)['\"]"); // Regex for video.js like src: 'url'
-
-            for (Element script : scriptElements) {
-                String scriptContent = script.html();
-
-                Matcher matcher = videoPattern.matcher(scriptContent);
-                if (matcher.find()) {
-                    videoUrl = matcher.group(1);
-                    break;
-                }
-
-                matcher = playerSrcPattern.matcher(scriptContent);
-                if (matcher.find()) {
-                    videoUrl = matcher.group(1);
-                    break;
-                }
-
-                matcher = videoJsSrcPattern.matcher(scriptContent);
-                if (matcher.find()) {
-                    videoUrl = matcher.group(1);
-                    break;
-                }
-            }
-        }
-
-
-        // Try to get thumbnail from og:image meta tag
-        Element ogImage = doc.select("meta[property=og:image]").first();
-        if (ogImage != null) {
-            thumbnail = ogImage.attr("content");
-        } else {
-            // Fallback: try to find an img tag that looks like a poster
-            Element posterImg = doc.select("img[src*=/poster/]").first(); // Common pattern for poster images
-            if (posterImg == null) {
-                posterImg = doc.select("img[class*=poster]").first(); // Common class for poster images
-            }
-            if (posterImg == null) {
-                posterImg = doc.select("img[alt*=poster]").first(); // Common alt text for poster images
-            }
-            if (posterImg != null) {
-                thumbnail = posterImg.attr("src");
-            }
-        }
-
+        // Here we default to Movie, but this logic should be improved to distinguish based on content type
         return Movie.builder()
                 .title(title)
-                .videoUrl(videoUrl)
+                .description(description)
                 .thumbnail(thumbnail)
+                .releaseYear(releaseYear)
+                .url(url)
+                .genres(genres)
+                .actors(actors)
+                .videoUrl(extractAttr(doc, source.getVideoUrlSelector(), "src"))
                 .build();
+    }
+
+    private String extractText(Document doc, String selector) {
+        if (selector == null || selector.isEmpty()) return null;
+        Element el = doc.select(selector).first();
+        return el != null ? el.text() : null;
+    }
+
+    private String extractAttr(Document doc, String selector, String attr) {
+        if (selector == null || selector.isEmpty()) return null;
+        Element el = doc.select(selector).first();
+        return el != null ? el.attr(attr) : null;
+    }
+
+    private <T> Set<T> extractEntities(Document doc, String selector, java.util.function.Function<String, T> constructor) {
+        if (selector == null || selector.isEmpty()) return java.util.Collections.emptySet();
+        return Arrays.stream(doc.select(selector).text().split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .map(constructor)
+                .collect(Collectors.toSet());
     }
 }
