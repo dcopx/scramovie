@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.security;
+package com.uecesar.scramovie.config;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
