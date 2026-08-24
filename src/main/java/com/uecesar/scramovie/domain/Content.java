@@ -55,6 +55,8 @@ public abstract class Content {
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    @Builder.Default
+    private Integer views = 0;
 
     @PrePersist
     protected void onCreate() {

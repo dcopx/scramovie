@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@org.springframework.context.annotation.Primary
 public class JsoupMovieScraper implements MovieScraper {
 
     @Override

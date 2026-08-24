@@ -4,25 +4,19 @@ import com.uecesar.scramovie.domain.*;
 import com.uecesar.scramovie.infrastructure.MovieScraper;
 import com.uecesar.scramovie.repository.ContentRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class SyncService {
 
     private final ContentRepository contentRepository;
     private final SourceRepository sourceRepository;
     private final MovieScraper scraper;
-
-    public SyncService(ContentRepository contentRepository, 
-                       SourceRepository sourceRepository,
-                       MovieScraper scraper) {
-        this.contentRepository = contentRepository;
-        this.sourceRepository = sourceRepository;
-        this.scraper = scraper;
-    }
 
     @Transactional
     public void syncContent(String url, Long sourceId) throws Exception {
