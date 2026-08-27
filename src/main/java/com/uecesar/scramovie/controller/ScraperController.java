@@ -1,7 +1,9 @@
 package com.uecesar.scramovie.controller;
 
+import com.uecesar.scramovie.dto.ApiResponse;
 import com.uecesar.scramovie.service.ScheduledScraperService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,10 +16,8 @@ public class ScraperController {
     private final ScheduledScraperService scraperService;
 
     @PostMapping("/trigger")
-    public String triggerScraping() {
-        // Ejecutamos en un hilo separado o directamente según necesidad
-        // Por ahora, llamada directa bloqueante para control
+    public ResponseEntity<ApiResponse<String>> triggerScraping() {
         scraperService.runScheduledScraping();
-        return "Scraping task triggered successfully!";
+        return ResponseEntity.ok(ApiResponse.success("Scraping task triggered successfully!"));
     }
 }
