@@ -1,21 +1,11 @@
 package com.uecesar.scramovie.dto;
 
 import lombok.*;
-import java.util.Set;
+import lombok.experimental.SuperBuilder;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class MovieDTO {
-    private Long id;
-    private String title;
-    private String description;
-    private String thumbnail;
-    private Integer releaseYear;
-    private String url;
-    private Set<GenreDTO> genres;
-    private Set<ActorDTO> actors;
+@SuperBuilder
+@EqualsAndHashCode(callSuper = true)
+public class MovieDTO extends ContentDTO {
     private String videoUrl;
-    private Integer duration;
 }

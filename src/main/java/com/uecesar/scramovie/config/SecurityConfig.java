@@ -37,7 +37,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .requestMatchers("/api/v1/content/**").authenticated()
+                .requestMatchers("/api/v1/content/**").permitAll()
+                .requestMatchers("/api/v1/scraper/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form.disable())

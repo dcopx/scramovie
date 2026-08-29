@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
 @org.springframework.context.annotation.Primary
 public class JsoupMovieScraper implements MovieScraper {
 
+    private static final int TIMEOUT_MS = 30000; // Increased to 30 seconds
+
     @Override
     public boolean supports(Source source) {
         return source.getBaseUrl() != null && !source.getBaseUrl().isEmpty();
@@ -23,6 +25,7 @@ public class JsoupMovieScraper implements MovieScraper {
     public Content scrapeContent(String url, Source source) throws Exception {
         Document doc = Jsoup.connect(url)
                 .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+                .timeout(TIMEOUT_MS)
                 .get();
 
         String title = extractText(doc, source.getTitleSelector());
@@ -35,7 +38,6 @@ public class JsoupMovieScraper implements MovieScraper {
         Set<Genre> genres = extractEntities(doc, source.getGenresSelector(), name -> Genre.builder().name(name).build());
         Set<Actor> actors = extractEntities(doc, source.getActorsSelector(), name -> Actor.builder().name(name).build());
 
-        // Here we default to Movie, but this logic should be improved to distinguish based on content type
         return Movie.builder()
                 .title(title)
                 .description(description)
