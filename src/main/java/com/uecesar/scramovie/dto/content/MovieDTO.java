@@ -1,6 +1,7 @@
-package com.uecesar.scramovie.dto;
+package com.uecesar.scramovie.dto.content;
 
-import lombok.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.experimental.SuperBuilder;
 
 @Data

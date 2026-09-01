@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.dto;
+package com.uecesar.scramovie.dto.content;
 
 import lombok.*;
 

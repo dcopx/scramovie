@@ -1,16 +1,13 @@
 package com.uecesar.scramovie;
 
-import com.uecesar.scramovie.domain.Content;
 import com.uecesar.scramovie.domain.Source;
-import com.uecesar.scramovie.repository.ContentRepository;
+import com.uecesar.scramovie.repository.HomeRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
-import com.uecesar.scramovie.service.SyncService;
+import com.uecesar.scramovie.scheduler.SyncService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Transactional
@@ -20,7 +17,7 @@ class SyncServiceIntegrationTest {
     private SyncService syncService;
 
     @Autowired
-    private ContentRepository contentRepository;
+    private HomeRepository homeRepository;
 
     @Autowired
     private SourceRepository sourceRepository;

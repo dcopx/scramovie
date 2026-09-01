@@ -1,14 +1,11 @@
 package com.uecesar.scramovie;
 
-import com.uecesar.scramovie.domain.Content;
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.infrastructure.JsoupMovieScraper;
-import com.uecesar.scramovie.service.LinkCrawlerService;
+import com.uecesar.scramovie.scheduler.LinkCrawlerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 

@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.service;
+package com.uecesar.scramovie.scheduler;
 
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.repository.SourceRepository;

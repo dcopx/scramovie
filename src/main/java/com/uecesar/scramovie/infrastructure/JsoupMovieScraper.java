@@ -1,12 +1,14 @@
 package com.uecesar.scramovie.infrastructure;
 
 import com.uecesar.scramovie.domain.*;
+import com.uecesar.scramovie.dto.content.HomeContentDTO;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -22,6 +24,13 @@ public class JsoupMovieScraper implements MovieScraper {
     }
 
     @Override
+    public List<HomeContentDTO> scrapeList(Source source) throws Exception {
+        // JsoupMovieScraper might not need to implement this if it only handles content scraping, 
+        // or we could implement a default behavior.
+        throw new UnsupportedOperationException("JsoupMovieScraper does not support listing scraping.");
+    }
+
+    @Override
     public Content scrapeContent(String url, Source source) throws Exception {
         Document doc = Jsoup.connect(url)
                 .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
@@ -33,10 +42,9 @@ public class JsoupMovieScraper implements MovieScraper {
         String thumbnail = extractAttr(doc, source.getThumbnailSelector(), "src");
         
         String releaseYearStr = extractText(doc, source.getReleaseYearSelector());
-        Integer releaseYear = (releaseYearStr != null && releaseYearStr.matches("\\d+")) ? Integer.parseInt(releaseYearStr) : null;
+        Integer releaseYear = (releaseYearStr != null && releaseYearStr.matches("\d+")) ? Integer.parseInt(releaseYearStr) : null;
 
         Set<Genre> genres = extractEntities(doc, source.getGenresSelector(), name -> Genre.builder().name(name).build());
-        Set<Actor> actors = extractEntities(doc, source.getActorsSelector(), name -> Actor.builder().name(name).build());
 
         return Movie.builder()
                 .title(title)
@@ -45,7 +53,6 @@ public class JsoupMovieScraper implements MovieScraper {
                 .releaseYear(releaseYear)
                 .url(url)
                 .genres(genres)
-                .actors(actors)
                 .videoUrl(extractAttr(doc, source.getVideoUrlSelector(), "src"))
                 .build();
     }

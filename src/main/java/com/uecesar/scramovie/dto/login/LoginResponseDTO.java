@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.dto;
+package com.uecesar.scramovie.dto.login;
 
 import lombok.Builder;
 import lombok.Data;

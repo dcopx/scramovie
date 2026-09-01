@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.service;
+package com.uecesar.scramovie.scheduler;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;

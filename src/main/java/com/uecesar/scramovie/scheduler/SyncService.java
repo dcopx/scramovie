@@ -1,8 +1,8 @@
-package com.uecesar.scramovie.service;
+package com.uecesar.scramovie.scheduler;
 
 import com.uecesar.scramovie.domain.*;
 import com.uecesar.scramovie.infrastructure.MovieScraper;
-import com.uecesar.scramovie.repository.ContentRepository;
+import com.uecesar.scramovie.repository.HomeRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,7 +14,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class SyncService {
 
-    private final ContentRepository contentRepository;
+    private final HomeRepository homeRepository;
     private final SourceRepository sourceRepository;
     private final MovieScraper scraper;
 
@@ -24,17 +24,17 @@ public class SyncService {
                 .orElseThrow(() -> new IllegalArgumentException("Source not found"));
 
         // Check if content already exists to avoid duplicates
-        Optional<Content> existing = contentRepository.findByUrl(url);
+        Optional<Content> existing = homeRepository.findByUrl(url);
         
         if (existing.isPresent()) {
             // Update existing content
             Content content = existing.get();
             // In a real scenario, you would update fields here
-            contentRepository.save(content);
+            homeRepository.save(content);
         } else {
             // Scrape and save new content
             Content newContent = scraper.scrapeContent(url, source);
-            contentRepository.save(newContent);
+            homeRepository.save(newContent);
         }
     }
 }

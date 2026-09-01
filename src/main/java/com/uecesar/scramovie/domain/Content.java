@@ -15,8 +15,8 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@EqualsAndHashCode(exclude = {"actors", "genres"})
-@ToString(exclude = {"actors", "genres"})
+@EqualsAndHashCode(exclude = {"genres"})
+@ToString(exclude = {"genres"})
 public abstract class Content {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,15 +43,6 @@ public abstract class Content {
     )
     @Builder.Default
     private Set<Genre> genres = new HashSet<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-        name = "content_actors",
-        joinColumns = @JoinColumn(name = "content_id"),
-        inverseJoinColumns = @JoinColumn(name = "actor_id")
-    )
-    @Builder.Default
-    private Set<Actor> actors = new HashSet<>();
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

@@ -1,5 +1,6 @@
 package com.uecesar.scramovie.domain;
 
+import com.uecesar.scramovie.domain.type.ScraperType;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -25,16 +26,17 @@ public class Source {
     @Builder.Default
     private boolean active = true;
 
+    @Enumerated(EnumType.STRING)
+    private ScraperType scraperType;
+
     private String movieUrlPattern;
 
-    // Jsoup configurations (selectors)
     private String titleSelector;
     private String videoUrlSelector;
     private String thumbnailSelector;
     private String descriptionSelector;
     private String releaseYearSelector;
     private String genresSelector;
-    private String actorsSelector;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
