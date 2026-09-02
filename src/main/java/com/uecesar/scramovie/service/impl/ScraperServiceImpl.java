@@ -1,10 +1,12 @@
-package com.uecesar.scramovie.scheduler;
+package com.uecesar.scramovie.service.impl;
 
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.repository.SourceRepository;
+import com.uecesar.scramovie.infrastructure.CrawlerService;
+import com.uecesar.scramovie.service.SyncService;
+import com.uecesar.scramovie.service.ScraperService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,16 +14,15 @@ import java.util.List;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class ScheduledScraperService {
+public class ScraperServiceImpl implements ScraperService {
 
     private final SourceRepository sourceRepository;
     private final SyncService syncService;
-    private final LinkCrawlerService linkCrawlerService;
+    private final CrawlerService crawlerService;
 
-    // Run every day at 02:00 AM
-    @Scheduled(cron = "0 0 2 * * ?")
-    public void runScheduledScraping() {
-        log.info("Starting scheduled scraping task...");
+    @Override
+    public void runScraping() {
+        log.info("Starting scraping task...");
         List<Source> activeSources = sourceRepository.findAll().stream()
                 .filter(Source::isActive)
                 .toList();
@@ -29,9 +30,7 @@ public class ScheduledScraperService {
         for (Source source : activeSources) {
             try {
                 log.info("Scraping source: {}", source.getName());
-                // In a real scenario, this needs a more complex crawler logic
-                // For now, we assume we crawl links and then sync content
-                var links = linkCrawlerService.crawlAllMovieLinks(source.getBaseUrl(), "a.next");
+                var links = crawlerService.crawlAllMovieLinks(source.getBaseUrl(), "a.next");
                 for (String url : links) {
                     syncService.syncContent(url, source.getId());
                 }
@@ -39,6 +38,6 @@ public class ScheduledScraperService {
                 log.error("Error scraping source: {}", source.getName(), e);
             }
         }
-        log.info("Scheduled scraping task finished.");
+        log.info("Scraping task finished.");
     }
 }

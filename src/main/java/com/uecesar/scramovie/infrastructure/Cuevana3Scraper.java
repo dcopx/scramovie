@@ -3,6 +3,7 @@ package com.uecesar.scramovie.infrastructure;
 import com.uecesar.scramovie.domain.Movie;
 import com.uecesar.scramovie.domain.Content;
 import com.uecesar.scramovie.domain.Source;
+import com.uecesar.scramovie.domain.type.ContentType;
 import com.uecesar.scramovie.domain.type.ScraperType;
 import com.uecesar.scramovie.dto.content.HomeContentDTO;
 
@@ -66,7 +67,7 @@ public class Cuevana3Scraper implements MovieScraper {
             String poster = el.select("img").attr("src");
             String rating = el.select(".Vote").text();
             String url = el.select("a").attr("abs:href");
-            String type = url.contains("/pelicula/") ? "MOVIE" : "SERIES";
+            ContentType type = url.contains("/pelicula/") ? ContentType.MOVIE : ContentType.SERIES;
 
             summaries.add(HomeContentDTO.builder()
                     .title(title)

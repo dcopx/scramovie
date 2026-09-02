@@ -42,7 +42,7 @@ public class JsoupMovieScraper implements MovieScraper {
         String thumbnail = extractAttr(doc, source.getThumbnailSelector(), "src");
         
         String releaseYearStr = extractText(doc, source.getReleaseYearSelector());
-        Integer releaseYear = (releaseYearStr != null && releaseYearStr.matches("\d+")) ? Integer.parseInt(releaseYearStr) : null;
+        Integer releaseYear = (releaseYearStr != null && releaseYearStr.matches("\\d+")) ? Integer.parseInt(releaseYearStr) : null;
 
         Set<Genre> genres = extractEntities(doc, source.getGenresSelector(), name -> Genre.builder().name(name).build());
 

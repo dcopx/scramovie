@@ -3,7 +3,7 @@ package com.uecesar.scramovie;
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.repository.HomeRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
-import com.uecesar.scramovie.scheduler.SyncService;
+import com.uecesar.scramovie.service.SyncService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -5,7 +5,7 @@ import com.uecesar.scramovie.domain.type.ScraperType;
 import com.uecesar.scramovie.domain.User;
 import com.uecesar.scramovie.repository.SourceRepository;
 import com.uecesar.scramovie.repository.UserRepository;
-import com.uecesar.scramovie.scheduler.ScheduledScraperService;
+import com.uecesar.scramovie.scheduler.ScheduledScraper;
 import com.uecesar.scramovie.service.SystemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,7 +19,7 @@ public class SystemInitServiceImpl implements SystemService {
     private final SourceRepository sourceRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final ScheduledScraperService scraperService;
+    private final ScheduledScraper scraperService;
 
     @Transactional
     public void seedDatabase() {

@@ -2,7 +2,7 @@ package com.uecesar.scramovie;
 
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.infrastructure.JsoupMovieScraper;
-import com.uecesar.scramovie.scheduler.LinkCrawlerService;
+import com.uecesar.scramovie.infrastructure.CrawlerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,7 +16,7 @@ class ScrapingIntegrationTest {
     private JsoupMovieScraper scraper;
 
     @Autowired
-    private LinkCrawlerService crawler;
+    private CrawlerService crawler;
 
     @Test
     void testScrapingCapability() throws Exception {
@@ -28,7 +28,6 @@ class ScrapingIntegrationTest {
                 .thumbnailSelector("img")
                 .videoUrlSelector("video")
                 .genresSelector(".genres")
-                .actorsSelector(".actors")
                 .build();
 
         // This test will likely fail if the URL is not valid, 

@@ -1,4 +1,4 @@
-package com.uecesar.scramovie.scheduler;
+package com.uecesar.scramovie.infrastructure;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Service
-public class LinkCrawlerService {
+public class CrawlerService {
 
     public Set<String> crawlAllMovieLinks(String startUrl, String nextButtonSelector) throws IOException {
         Set<String> allMovieLinks = new HashSet<>();
