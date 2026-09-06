@@ -2,7 +2,7 @@ package com.uecesar.scramovie.infrastructure;
 
 import com.uecesar.scramovie.domain.*;
 import com.uecesar.scramovie.dto.content.HomeContentDTO;
-import org.jsoup.Jsoup;
+import lombok.RequiredArgsConstructor;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.springframework.stereotype.Service;
@@ -14,28 +14,24 @@ import java.util.stream.Collectors;
 
 @Service
 @org.springframework.context.annotation.Primary
+@RequiredArgsConstructor
 public class JsoupMovieScraper implements MovieScraper {
 
-    private static final int TIMEOUT_MS = 30000; // Increased to 30 seconds
+    private final BrowserService browserService;
 
     @Override
     public boolean supports(Source source) {
-        return source.getBaseUrl() != null && !source.getBaseUrl().isEmpty();
+        return source.getBaseUrl() != null && !source.getBaseUrl().isEmpty() && !com.uecesar.scramovie.domain.type.ScraperType.CUEVANA3.equals(source.getScraperType());
     }
 
     @Override
     public List<HomeContentDTO> scrapeList(Source source) throws Exception {
-        // JsoupMovieScraper might not need to implement this if it only handles content scraping, 
-        // or we could implement a default behavior.
         throw new UnsupportedOperationException("JsoupMovieScraper does not support listing scraping.");
     }
 
     @Override
     public Content scrapeContent(String url, Source source) throws Exception {
-        Document doc = Jsoup.connect(url)
-                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-                .timeout(TIMEOUT_MS)
-                .get();
+        Document doc = browserService.getRenderedDocument(url);
 
         String title = extractText(doc, source.getTitleSelector());
         String description = extractText(doc, source.getDescriptionSelector());

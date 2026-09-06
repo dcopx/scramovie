@@ -36,7 +36,16 @@ public class AuthServiceImpl implements AuthService {
 
     private boolean authenticate(String username, String password) {
         return userRepository.findByUsername(username)
-                .map(user -> passwordEncoder.matches(password, user.getPassword()))
+                .map(user -> {
+                    String storedHash = user.getPassword();
+                    boolean matches = passwordEncoder.matches(password, storedHash);
+
+                    // ESTO TE DARÁ LA RESPUESTA
+                    System.out.println("DEBUG: Comparing password '" + password + "' with hash '" + storedHash + "'");
+                    System.out.println("DEBUG: Result: " + matches);
+
+                    return matches;
+                })
                 .orElse(false);
     }
 

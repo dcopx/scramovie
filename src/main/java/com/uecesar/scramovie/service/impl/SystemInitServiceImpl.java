@@ -41,9 +41,11 @@ public class SystemInitServiceImpl implements SystemService {
 
         // Initialize Admin User
         if (userRepository.findByUsername("admin").isEmpty()) {
+            String adminHash = passwordEncoder.encode("admin");
+            System.out.println("DEBUG: Generated admin password hash: " + adminHash);
             User admin = User.builder()
                     .username("admin")
-                    .password(passwordEncoder.encode("admin"))
+                    .password(adminHash)
                     .build();
             userRepository.save(admin);
         }

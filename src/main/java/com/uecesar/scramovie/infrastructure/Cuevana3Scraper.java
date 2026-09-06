@@ -1,12 +1,14 @@
 package com.uecesar.scramovie.infrastructure;
 
-import com.uecesar.scramovie.domain.Movie;
+import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.LoadState;
 import com.uecesar.scramovie.domain.Content;
+import com.uecesar.scramovie.domain.Movie;
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.domain.type.ContentType;
 import com.uecesar.scramovie.domain.type.ScraperType;
 import com.uecesar.scramovie.dto.content.HomeContentDTO;
-
+import lombok.RequiredArgsConstructor;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -17,30 +19,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class Cuevana3Scraper implements MovieScraper {
+
+    private final BrowserService browserService;
 
     @Override
     public boolean supports(Source source) {
-        return ScraperType.CUEVANA3.equals(source.getScraperType());
+        return ScraperType.CUEVANA3.equals(source.getScraperType()) || source.getScraperType() == null;
     }
 
     @Override
     public Content scrapeContent(String url, Source source) throws Exception {
-        Document doc = Jsoup.connect(url)
-                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-                .get();
+        Document doc = browserService.getRenderedDocument(url);
 
-        String title = doc.selectFirst("h1.title.page-title-hero").text();
-        String description = doc.selectFirst(".backdrop-info > p").text();
-        String thumbnail = doc.selectFirst(".backdrop-info figure img").attr("src");
+        String title = extractText(doc, source.getTitleSelector());
+        String description = extractText(doc, source.getDescriptionSelector());
+        String thumbnail = extractAttr(doc, source.getThumbnailSelector(), "src");
         
-        // Extraer servidor de video desde data-server
-        String videoUrl = "";
-        Elements serverElements = doc.select("ul.tabs-video li[data-server]");
-        if (!serverElements.isEmpty()) {
-            // Tomamos el primer servidor encontrado por defecto
-            videoUrl = serverElements.first().attr("data-server");
-        }
+        String videoUrl = extractAttr(doc, source.getVideoUrlSelector(), "src");
 
         return Movie.builder()
                 .title(title)
@@ -51,28 +48,41 @@ public class Cuevana3Scraper implements MovieScraper {
                 .build();
     }
 
+    private String extractText(Document doc, String selector) {
+        if (selector == null || selector.isEmpty()) return null;
+        org.jsoup.nodes.Element el = doc.select(selector).first();
+        return el != null ? el.text() : null;
+    }
+
+    private String extractAttr(Document doc, String selector, String attr) {
+        if (selector == null || selector.isEmpty()) return null;
+        org.jsoup.nodes.Element el = doc.select(selector).first();
+        return el != null ? el.attr(attr) : null;
+    }
+
     @Override
     public List<HomeContentDTO> scrapeList(Source source) throws Exception {
+        System.out.println("DEBUG: Iniciando scrapeList para: " + source.getName());
+        Document doc = browserService.getRenderedDocument(source.getBaseUrl());
+        
         List<HomeContentDTO> summaries = new ArrayList<>();
-        Document doc = Jsoup.connect(source.getBaseUrl())
-                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-                .timeout(30000)
-                .get();
-
-        // Selector para los contenedores de películas/series en la home
-        Elements elements = doc.select("ul.MovieList.Rows > li.TPostMv");
+        Elements elements = doc.select(".TPost.C");
+        System.out.println("DEBUG: Elementos encontrados: " + elements.size());
 
         for (Element el : elements) {
-            String title = el.select(".Title").text();
-            String poster = el.select("img").attr("src");
-            String rating = el.select(".Vote").text();
+            System.out.println("DEBUG: Procesando elemento: " + el.html().substring(0, Math.min(el.html().length(), 100)));
+            String title = el.select(".Title").first() != null ? el.select(".Title").first().text() : "N/A";
+            String poster = el.select(".Image img").attr("src");
             String url = el.select("a").attr("abs:href");
-            ContentType type = url.contains("/pelicula/") ? ContentType.MOVIE : ContentType.SERIES;
+            
+            System.out.println("DEBUG: Extraído - Título: " + title + ", URL: " + url);
+
+            ContentType type = url.contains("/serie/") ? ContentType.SERIES : ContentType.MOVIE;
 
             summaries.add(HomeContentDTO.builder()
                     .title(title)
                     .posterUrl(poster)
-                    .rating(rating)
+                    .rating(el.select(".Vote").text())
                     .contentUrl(url)
                     .type(type)
                     .build());

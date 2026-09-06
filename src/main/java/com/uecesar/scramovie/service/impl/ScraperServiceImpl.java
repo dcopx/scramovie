@@ -19,6 +19,7 @@ public class ScraperServiceImpl implements ScraperService {
     private final SourceRepository sourceRepository;
     private final SyncService syncService;
     private final CrawlerService crawlerService;
+    private final java.util.concurrent.ExecutorService executorService = java.util.concurrent.Executors.newFixedThreadPool(10);
 
     @Override
     public void runScraping() {
@@ -31,13 +32,25 @@ public class ScraperServiceImpl implements ScraperService {
             try {
                 log.info("Scraping source: {}", source.getName());
                 var links = crawlerService.crawlAllMovieLinks(source.getBaseUrl(), "a.next");
-                for (String url : links) {
-                    syncService.syncContent(url, source.getId());
+                
+                // Using custom thread pool to process links in parallel
+                var tasks = links.stream()
+                        .map(url -> (Runnable) () -> {
+                            try {
+                                syncService.syncContent(url, source.getId());
+                            } catch (Exception e) {
+                                log.error("Error syncing content: {}", url, e);
+                            }
+                        })
+                        .toList();
+
+                for (Runnable task : tasks) {
+                    executorService.submit(task);
                 }
             } catch (Exception e) {
                 log.error("Error scraping source: {}", source.getName(), e);
             }
         }
-        log.info("Scraping task finished.");
+        log.info("Scraping task finished (tasks submitted).");
     }
 }

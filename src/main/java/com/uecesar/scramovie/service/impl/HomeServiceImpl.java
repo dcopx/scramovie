@@ -41,7 +41,7 @@ public class HomeServiceImpl implements HomeService {
                 try {
                     allSummaries.addAll(scraper.scrapeList(source));
                 } catch (UnsupportedOperationException e) {
-                    log.debug("Source {} does not support listing", source.getName());
+                    log.error("Source {} does not support listing", source.getName(), e);
                 } catch (Exception e) {
                     log.error("Error scraping source: {}", source.getName(), e);
                 }

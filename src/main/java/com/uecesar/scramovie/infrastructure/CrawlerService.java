@@ -1,5 +1,6 @@
 package com.uecesar.scramovie.infrastructure;
 
+import lombok.RequiredArgsConstructor;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -11,17 +12,17 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class CrawlerService {
+
+    private final BrowserService browserService;
 
     public Set<String> crawlAllMovieLinks(String startUrl, String nextButtonSelector) throws IOException {
         Set<String> allMovieLinks = new HashSet<>();
         String currentUrl = startUrl;
 
         while (currentUrl != null) {
-            Document doc = Jsoup.connect(currentUrl)
-                    .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-                    .timeout(10000)
-                    .get();
+            Document doc = browserService.getRenderedDocument(currentUrl);
 
             // Extract links from current page
             Elements links = doc.select("a[href]");
