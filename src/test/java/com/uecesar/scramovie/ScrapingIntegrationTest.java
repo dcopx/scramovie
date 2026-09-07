@@ -1,7 +1,7 @@
 package com.uecesar.scramovie;
 
 import com.uecesar.scramovie.domain.Source;
-import com.uecesar.scramovie.infrastructure.JsoupMovieScraper;
+import com.uecesar.scramovie.infrastructure.GenericJsoupExtractor;
 import com.uecesar.scramovie.infrastructure.CrawlerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ScrapingIntegrationTest {
 
     @Autowired
-    private JsoupMovieScraper scraper;
+    private GenericJsoupExtractor scraper;
 
     @Autowired
     private CrawlerService crawler;

@@ -6,8 +6,7 @@ import com.uecesar.scramovie.dto.content.HomeContentDTO;
 
 import java.util.List;
 
-public interface MovieScraper {
+public interface ContentScraper {
     boolean supports(Source source);
     Content scrapeContent(String url, Source source) throws Exception;
-    List<HomeContentDTO> scrapeList(Source source) throws Exception;
 }

@@ -1,7 +1,7 @@
 package com.uecesar.scramovie.service;
 
 import com.uecesar.scramovie.domain.*;
-import com.uecesar.scramovie.infrastructure.MovieScraper;
+import com.uecesar.scramovie.infrastructure.ContentScraper;
 import com.uecesar.scramovie.repository.HomeRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ public class SyncService {
 
     private final HomeRepository homeRepository;
     private final SourceRepository sourceRepository;
-    private final MovieScraper scraper;
+    private final ContentScraper scraper;
 
     @Transactional
     public void syncContent(String url, Long sourceId) throws Exception {

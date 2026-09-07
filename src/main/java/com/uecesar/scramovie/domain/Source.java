@@ -28,8 +28,15 @@ public class Source {
 
     @Enumerated(EnumType.STRING)
     private ScraperType scraperType;
-
     private String movieUrlPattern;
+    private String paginationSelector;
+    private String linkExtractorSelector;
+    private String contentUrlPattern;
+    private String listItemSelector;
+    private String listTitleSelector;
+    private String listPosterSelector;
+    private String listUrlSelector;
+    private String listRatingSelector;
 
     private String titleSelector;
     private String videoUrlSelector;

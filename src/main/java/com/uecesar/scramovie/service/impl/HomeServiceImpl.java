@@ -2,7 +2,7 @@ package com.uecesar.scramovie.service.impl;
 
 import com.uecesar.scramovie.domain.Source;
 import com.uecesar.scramovie.dto.content.HomeContentDTO;
-import com.uecesar.scramovie.infrastructure.MovieScraper;
+import com.uecesar.scramovie.infrastructure.ContentScraper;
 import com.uecesar.scramovie.mapper.HomeContentMapper;
 import com.uecesar.scramovie.repository.HomeRepository;
 import com.uecesar.scramovie.repository.SourceRepository;
@@ -22,32 +22,12 @@ public class HomeServiceImpl implements HomeService {
 
     private final HomeRepository homeRepository;
     private final HomeContentMapper homeContentMapper;
-    private final SourceRepository sourceRepository;
-    private final List<MovieScraper> scrapers;
 
+    @Override
     public List<HomeContentDTO> getHomeList() {
-        List<HomeContentDTO> allSummaries = new ArrayList<>();
-        List<Source> activeSources = sourceRepository.findAll().stream()
-                .filter(Source::isActive)
+        return homeRepository.findAll().stream()
+                .map(homeContentMapper::toDTO)
                 .toList();
-
-        for (Source source : activeSources) {
-            var scraper = scrapers.stream()
-                    .filter(s -> s.supports(source))
-                    .findFirst()
-                    .orElse(null);
-            
-            if (scraper != null) {
-                try {
-                    allSummaries.addAll(scraper.scrapeList(source));
-                } catch (UnsupportedOperationException e) {
-                    log.error("Source {} does not support listing", source.getName(), e);
-                } catch (Exception e) {
-                    log.error("Error scraping source: {}", source.getName(), e);
-                }
-            }
-        }
-        return allSummaries;
     }
 
     @Override

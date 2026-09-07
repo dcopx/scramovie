@@ -31,7 +31,7 @@ public class ScraperServiceImpl implements ScraperService {
         for (Source source : activeSources) {
             try {
                 log.info("Scraping source: {}", source.getName());
-                var links = crawlerService.crawlAllMovieLinks(source.getBaseUrl(), "a.next");
+                var links = crawlerService.crawlAllMovieLinks(source);
                 
                 // Using custom thread pool to process links in parallel
                 var tasks = links.stream()

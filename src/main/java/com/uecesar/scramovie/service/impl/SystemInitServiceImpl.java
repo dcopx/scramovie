@@ -35,6 +35,11 @@ public class SystemInitServiceImpl implements SystemService {
                     .thumbnailSelector("img.poster")
                     .videoUrlSelector("iframe.video-player")
                     .genresSelector(".genres")
+                    .listItemSelector(".TPost.C")
+                    .listTitleSelector(".Title")
+                    .listPosterSelector(".Image img")
+                    .listUrlSelector("a")
+                    .listRatingSelector(".Vote")
                     .build();
             sourceRepository.save(cuevana);
         }
