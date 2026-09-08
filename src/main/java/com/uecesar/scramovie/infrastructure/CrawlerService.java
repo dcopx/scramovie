@@ -1,8 +1,10 @@
 package com.uecesar.scramovie.infrastructure;
 
-import com.uecesar.scramovie.domain.Source;
+import com.uecesar.scramovie.domain.Movie;
+import com.uecesar.scramovie.domain.Series;
+import com.uecesar.scramovie.domain.ScrapingConfig;
 import lombok.RequiredArgsConstructor;
-import org.jsoup.Jsoup;
+import lombok.extern.slf4j.Slf4j;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
@@ -14,37 +16,68 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class CrawlerService {
 
     private final BrowserService browserService;
 
-    public Set<String> crawlAllMovieLinks(Source source) throws IOException {
-        Set<String> allMovieLinks = new HashSet<>();
-        String currentUrl = source.getBaseUrl();
-        Pattern urlPattern = Pattern.compile(source.getContentUrlPattern());
+    // TODO: Remove this limit before production
+    private static final int MAX_PAGES = 3;
 
-        while (currentUrl != null) {
-            Document doc = browserService.getRenderedDocument(currentUrl);
+    public Set<String> crawlMovieLinks(ScrapingConfig config) {
+        return crawlLinks(config);
+    }
 
-            // Extract links from current page using configured selector
-            Elements links = doc.select(source.getLinkExtractorSelector());
-            for (Element link : links) {
-                String absUrl = link.attr("abs:href");
-                if (urlPattern.matcher(absUrl).matches()) {
-                    allMovieLinks.add(absUrl);
+    public Set<String> crawlSeriesLinks(ScrapingConfig config) {
+        return crawlLinks(config);
+    }
+
+    private Set<String> crawlLinks(ScrapingConfig config) {
+        Set<String> allLinks = new HashSet<>();
+        String currentUrl = config.getStartUrl();
+        if (config.getContentUrlPattern() == null) {
+            log.warn("Content URL pattern is null for source: {}. Skipping.", config.getName());
+            return allLinks;
+        }
+        Pattern urlPattern = Pattern.compile(config.getContentUrlPattern());
+
+        int pagesCrawled = 0;
+        while (currentUrl != null && pagesCrawled < MAX_PAGES) {
+            pagesCrawled++;
+            log.info("Crawling page {}/{} for source: {}", pagesCrawled, MAX_PAGES, config.getName());
+            try {
+                Document doc = browserService.getRenderedDocument(currentUrl);
+
+                Elements links = doc.select(config.getLinkExtractorSelector());
+                log.debug("Total links found in page: {}", links.size());
+                int passedCount = 0;
+                int rejectedCount = 0;
+                for (Element link : links) {
+                    String absUrl = link.attr("abs:href");
+                    if (urlPattern.matcher(absUrl).matches()) {
+                        allLinks.add(absUrl);
+                        passedCount++;
+                    } else {
+                        log.debug("URL rejected by regex filter: {}", absUrl);
+                        rejectedCount++;
+                    }
                 }
-            }
+                log.debug("Links passed regex filter: {}, rejected: {}", passedCount, rejectedCount);
 
-            // Find next page using configured selector
-            Element nextButton = doc.select(source.getPaginationSelector()).first();
-            if (nextButton != null) {
-                currentUrl = nextButton.attr("abs:href");
-            } else {
-                currentUrl = null;
+                Element nextButton = doc.select(config.getPaginationSelector()).first();
+                if (nextButton != null) {
+                    currentUrl = nextButton.attr("abs:href");
+                    log.debug("Next page found: {}", currentUrl);
+                } else {
+                    log.debug("No next page button found with selector: {}", config.getPaginationSelector());
+                    currentUrl = null;
+                }
+            } catch (Exception e) {
+                log.error("Failed to scrape page: {}. Stopping this source.", currentUrl, e);
+                break;
             }
         }
-
-        return allMovieLinks;
+        return allLinks;
     }
 }

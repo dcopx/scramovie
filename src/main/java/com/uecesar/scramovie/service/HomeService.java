@@ -6,7 +6,7 @@ import com.uecesar.scramovie.dto.content.HomeContentDTO;
 import java.util.List;
 
 public interface HomeService {
-    List<HomeContentDTO> getHomeList();
+    List<HomeContentDTO> getHome();
     List<HomeContentDTO> search(String search, Pageable pageable);
     List<HomeContentDTO> getPopular(Pageable pageable);
     List<HomeContentDTO> getRecent(Pageable pageable);

@@ -1,6 +1,5 @@
 package com.uecesar.scramovie.dto.content;
 
-import com.uecesar.scramovie.domain.type.ContentType;
 import lombok.Data;
 import lombok.experimental.SuperBuilder;
 import java.util.Set;
@@ -15,5 +14,4 @@ abstract class ContentDTO {
     private Integer releaseYear;
     private String url;
     private Set<GenreDTO> genres;
-    private ContentType type;
 }

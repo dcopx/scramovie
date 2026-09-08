@@ -1,6 +1,5 @@
 package com.uecesar.scramovie.dto.content;
 
-import com.uecesar.scramovie.domain.type.ContentType;
 import lombok.Builder;
 import lombok.Data;
 
@@ -12,5 +11,4 @@ public class HomeContentDTO {
     private String posterUrl;
     private String rating;
     private String contentUrl;
-    private ContentType type;
 }

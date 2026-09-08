@@ -1,7 +1,6 @@
 package com.uecesar.scramovie.mapper;
 
 import com.uecesar.scramovie.domain.Series;
-import com.uecesar.scramovie.domain.type.ContentType;
 import com.uecesar.scramovie.dto.content.GenreDTO;
 import com.uecesar.scramovie.dto.content.SeriesDTO;
 import org.springframework.stereotype.Component;
@@ -20,9 +19,6 @@ public class SeriesContentMapper {
                 .releaseYear(series.getReleaseYear())
                 .url(series.getUrl())
                 .genres(series.getGenres().stream().map(g -> new GenreDTO(g.getId(), g.getName())).collect(Collectors.toSet()))
-                .type(ContentType.SERIES)
-                .seasonsCount(series.getSeasonsCount())
-                .episodesCount(series.getEpisodesCount())
                 .build();
     }
 }

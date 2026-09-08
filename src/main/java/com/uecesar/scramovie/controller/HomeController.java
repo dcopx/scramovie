@@ -21,7 +21,7 @@ public class HomeController {
 
     @GetMapping()
     public ResponseEntity<ApiResponse<List<HomeContentDTO>>> getHomeList() {
-        return ResponseEntity.ok(ApiResponse.success(homeService.getHomeList()));
+        return ResponseEntity.ok(ApiResponse.success(homeService.getHome()));
     }
 
     @GetMapping("/search")

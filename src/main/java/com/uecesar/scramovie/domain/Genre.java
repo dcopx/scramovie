@@ -2,7 +2,6 @@ package com.uecesar.scramovie.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
-import lombok.experimental.SuperBuilder;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,9 +10,9 @@ import java.util.Set;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@SuperBuilder
-@EqualsAndHashCode(exclude = "contents")
-@ToString(exclude = "contents")
+@Builder
+@EqualsAndHashCode(exclude = {"movies", "series"})
+@ToString(exclude = {"movies", "series"})
 public class Genre {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,5 +23,9 @@ public class Genre {
 
     @ManyToMany(mappedBy = "genres")
     @Builder.Default
-    private Set<Content> contents = new HashSet<>();
+    private Set<Movie> movies = new HashSet<>();
+
+    @ManyToMany(mappedBy = "genres")
+    @Builder.Default
+    private Set<Series> series = new HashSet<>();
 }

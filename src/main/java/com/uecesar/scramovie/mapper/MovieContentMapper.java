@@ -1,8 +1,6 @@
 package com.uecesar.scramovie.mapper;
 
-import com.uecesar.scramovie.domain.Content;
 import com.uecesar.scramovie.domain.Movie;
-import com.uecesar.scramovie.domain.type.ContentType;
 import com.uecesar.scramovie.dto.content.GenreDTO;
 import com.uecesar.scramovie.dto.content.MovieDTO;
 import org.springframework.stereotype.Component;
@@ -21,12 +19,7 @@ public class MovieContentMapper {
                 .releaseYear(movie.getReleaseYear())
                 .url(movie.getUrl())
                 .genres(movie.getGenres().stream().map(g -> new GenreDTO(g.getId(), g.getName())).collect(Collectors.toSet()))
-                .type(ContentType.MOVIE)
-                .videoUrl(movie.getVideoUrl())
+                .videoUrl(null)
                 .build();
-    }
-
-    public boolean supports(Content content) {
-        return content instanceof Movie;
     }
 }

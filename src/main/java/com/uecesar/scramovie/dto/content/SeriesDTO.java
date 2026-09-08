@@ -7,6 +7,4 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @EqualsAndHashCode(callSuper = true)
 public class SeriesDTO extends ContentDTO {
-    private Integer seasonsCount;
-    private Integer episodesCount;
 }
