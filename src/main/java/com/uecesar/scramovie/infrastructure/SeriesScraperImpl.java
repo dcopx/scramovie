@@ -55,7 +55,7 @@ public class SeriesScraperImpl extends JsoupExtractor implements SeriesScraper {
         Series series = Series.builder()
                 .title(extractTitle(doc, config.getTitleSelector()).replace("Serie ", ""))
                 .description(extractText(doc, config.getDescriptionSelector()))
-                .thumbnail(extractAttr(doc, config.getThumbnailSelector(), "src"))
+                .poster(extractAttr(doc, config.getThumbnailSelector(), "src"))
                 .releaseYear(extractYear(doc, config.getReleaseYearSelector()))
                 .url(url)
                 .scrapingConfig(config)
@@ -86,12 +86,15 @@ public class SeriesScraperImpl extends JsoupExtractor implements SeriesScraper {
                 
                 String epTitle = extractTitle(episodeDoc, "h1.title");
                 int[] se = parseSeasonEpisode(epTitle, episodeUrl);
+                // Extraer el backdrop path del documento del episodio
+                String backdropPath = extractAttr(episodeDoc, config.getBackdropPathSelector(), "src");
 
                 SeriesEpisode episode = SeriesEpisode.builder()
                         .series(series)
                         .seasonNumber(se[0])
                         .episodeNumber(se[1])
                         .title(epTitle)
+                        .backDropPath(backdropPath)
                         .url(episodeUrl)
                         .build();
                 
@@ -116,6 +119,7 @@ public class SeriesScraperImpl extends JsoupExtractor implements SeriesScraper {
                                 .serverName(serverName)
                                 .videoUrl(server.attr("data-server"))
                                 .language(language)
+                                .backDropPath(backdropPath)
                                 .build());
                     }
                 }

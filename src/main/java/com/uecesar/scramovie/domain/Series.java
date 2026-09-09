@@ -23,7 +23,7 @@ public class Series {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    private String thumbnail;
+    private String poster;
     private Integer releaseYear;
 
     @Column(nullable = false, unique = true)

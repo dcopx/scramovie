@@ -23,7 +23,7 @@ public class Movie {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    private String thumbnail;
+    private String poster;
     private Integer releaseYear;
     private Double rating;
 

@@ -36,20 +36,19 @@ public class ScraperServiceImpl implements ScraperService {
             try {
                 log.info("Scraping source: {} of type: {}", config.getName(), config.getScraperType());
                 
-//                if (config.getScraperType() == ScraperType.MOVIE) {
-//                    var links = crawlerService.crawlMovieLinks(config);
-//                    for (String url : links) {
-//                        executorService.submit(() -> {
-//                            try {
-//                                Thread.sleep(1000 + random.nextInt(2000)); // Delay between 1-3 seconds
-//                                syncService.syncMovie(url, config);
-//                            } catch (Exception e) {
-//                                log.error("Error syncing movie: {}", url, e);
-//                            }
-//                        });
-//                    }
-//                } else
-                    if (config.getScraperType() == ScraperType.SERIES) {
+                if (config.getScraperType() == ScraperType.MOVIE) {
+                    var links = crawlerService.crawlMovieLinks(config);
+                    for (String url : links) {
+                        executorService.submit(() -> {
+                            try {
+                                Thread.sleep(1000 + random.nextInt(2000)); // Delay between 1-3 seconds
+                                syncService.syncMovie(url, config);
+                            } catch (Exception e) {
+                                log.error("Error syncing movie: {}", url, e);
+                            }
+                        });
+                    }
+                } else if (config.getScraperType() == ScraperType.SERIES) {
                     var links = crawlerService.crawlSeriesLinks(config);
                     for (String url : links) {
                         executorService.submit(() -> {

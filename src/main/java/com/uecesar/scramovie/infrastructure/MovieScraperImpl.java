@@ -37,7 +37,7 @@ public class MovieScraperImpl extends JsoupExtractor implements MovieScraper {
                 .title(extractTitle(doc, config.getTitleSelector()))
                 .rating(extractRating(doc, config.getTitleSelector()))
                 .description(extractText(doc, config.getDescriptionSelector()))
-                .thumbnail(extractAttr(doc, config.getThumbnailSelector(), "src"))
+                .poster(extractAttr(doc, config.getThumbnailSelector(), "src"))
                 .releaseYear(extractYear(doc, config.getReleaseYearSelector()))
                 .url(url)
                 .scrapingConfig(config)
@@ -52,6 +52,7 @@ public class MovieScraperImpl extends JsoupExtractor implements MovieScraper {
         movie.setGenres(genres);
 
         List<MovieVideoSource> videoSources = new ArrayList<>();
+        String backdropPath = extractAttr(doc, config.getBackdropPathSelector(), "src");
 
         // Extraer fuentes de video dentro de #player .tabs-video
         Elements tabItems = doc.select(config.getVideoUrlSelector());
@@ -70,6 +71,7 @@ public class MovieScraperImpl extends JsoupExtractor implements MovieScraper {
                         .serverName(serverName)
                         .videoUrl(server.attr("data-server"))
                         .language(language)
+                        .backDropPath(backdropPath)
                         .build());
             }
         }

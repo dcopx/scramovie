@@ -15,7 +15,7 @@ public class MovieContentMapper {
                 .id(movie.getId())
                 .title(movie.getTitle())
                 .description(movie.getDescription())
-                .thumbnail(movie.getThumbnail())
+                .poster(movie.getPoster())
                 .releaseYear(movie.getReleaseYear())
                 .url(movie.getUrl())
                 .genres(movie.getGenres().stream().map(g -> new GenreDTO(g.getId(), g.getName())).collect(Collectors.toSet()))

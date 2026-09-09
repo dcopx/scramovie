@@ -146,16 +146,16 @@
         <div class="title-detail-hero">
             <div class="title-detail-hero-content web-container d-flex">
                 <div class="title-detail-hero-details d-flex align-items-center">
-                    <figure class="poster"><img src="https://image.tmdb.org/t/p/w200/oTPcDA2YmCQuEH4OVQUg0cNZfKu.jpg"
-                            alt="Ver Earle Meets World" width="200" height="300" loading="eager"></figure>
+                    <figure class="poster"><img src="https://image.tmdb.org/t/p/w200/2buN897O8XYlzhiaeRQ3LMqfNtD.jpg"
+                            alt="Ver Colisión" width="200" height="300" loading="eager"></figure>
                     <div class="details">
-                        <h1 class="title"> Serie Earle Meets World </h1>
+                        <h1 class="title"> Serie Colisión </h1>
                     </div>
                 </div>
                 <div class="title-detail-hero-backdrop"></div>
             </div>
             <div class="title-detail-hero-background">
-                <figure class="backdrop"><img src="https://image.tmdb.org/t/p/w1280/hh7gTtE7QRAoNFma84N8dHNN3UB.jpg"
+                <figure class="backdrop"><img src="https://image.tmdb.org/t/p/w1280/iwFpMCVSdaIAJHn196YOysXWz1j.jpg"
                         loading="eager"></figure>
             </div>
         </div>
@@ -172,9 +172,9 @@
                                 </svg></span><span class="add-to-favorite">Guardar en favoritos</span></button></div>
                 </h2>
                 <ul bp="grid 2 3@sm 4@md 5@lg 6@xl gap@20" class="objects-lists">
-                    <li class="objects-item"><a href="https://cuevana3l.biz/serie/earle-meets-world/temporada-1"><img
+                    <li class="objects-item"><a href="https://cuevana3l.biz/serie/colision-2/temporada-1"><img
                                 alt="poster temporada 1"
-                                src="https://image.tmdb.org/t/p/w1280/1ewNjlb7oikUOEshqquTWp1ACdR.jpg" width="60"
+                                src="https://image.tmdb.org/t/p/w1280/vq121EMxHzBTOsLIz80RrgdfpHo.jpg" width="60"
                                 height="40" style="width:60px;height:40px" loading="eager">
                             <div>
                                 <p> Temporada <span>1</span></p>
@@ -184,7 +184,8 @@
             </div>
             <div class="section">
                 <h2 class="subtitle">Resumen general</h2>
-                <p></p>
+                <p>Para cumplir la última voluntad de su padre, una joven enfrenta a su madre por el negocio familiar,
+                    en una lucha marcada por traición y secretos.</p>
             </div>
             <div class="section">
                 <h2 class="subtitle">Año de estreno</h2>
@@ -192,17 +193,20 @@
             </div>
             <div class="section">
                 <h2 class="subtitle">Actores</h2>
-                <p>Alix Earle</p>
+                <p>Margarita Rosa de Francisco, Macarena Achaga, Diego Klein, Christian Vázquez, Juan Pablo Castaneda,
+                    Ana Belén Aguilar, Armando Espitia, Leonardo Daniel, Jorge Caballero, Mayra Sérbulo, David Montalvo,
+                    Constantino Morán, Ernesto Álvarez</p>
             </div>
             <div class="section">
                 <h2 class="subtitle">Categoría</h2>
-                <p><a href="https://cuevana3l.biz/series?genero=reality" class="jump-link">Reality</a></p>
+                <p><a href="https://cuevana3l.biz/series?genero=drama" class="jump-link">Drama</a><a
+                        href="https://cuevana3l.biz/series?genero=telenovela" class="jump-link">Telenovela</a></p>
             </div>
         </div>
         <script src="/js/favorites-manager.js" type="text/javascript"></script>
         <script src="/js/favorite-button.js" type="text/javascript"></script>
         <script
-            type="text/javascript"> const movieData = {id: 'earle-meets-world', name: 'Earle Meets World', poster: 'https://image.tmdb.org/t/p/w200/oTPcDA2YmCQuEH4OVQUg0cNZfKu.jpg', type: 'tv'}; const buttonContainer = document.getElementById('favorite-button-container'); if (buttonContainer && typeof FavoriteButton !== 'undefined') {new FavoriteButton(buttonContainer, movieData);} </script>
+            type="text/javascript"> const movieData = {id: 'colision-2', name: 'Colisión', poster: 'https://image.tmdb.org/t/p/w200/2buN897O8XYlzhiaeRQ3LMqfNtD.jpg', type: 'tv'}; const buttonContainer = document.getElementById('favorite-button-container'); if (buttonContainer && typeof FavoriteButton !== 'undefined') {new FavoriteButton(buttonContainer, movieData);} </script>
     </main>
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L8EHNL0D76" type="text/javascript"></script>
     <script

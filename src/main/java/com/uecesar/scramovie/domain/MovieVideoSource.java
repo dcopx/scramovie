@@ -21,4 +21,5 @@ public class MovieVideoSource {
     private String serverName;
     private String videoUrl;
     private String language;
+    private String backDropPath;
 }

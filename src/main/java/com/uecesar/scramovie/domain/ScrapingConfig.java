@@ -58,4 +58,6 @@ public class ScrapingConfig {
     @Column(name = "genres_selector_cfg")
     private String genresSelector;
     private String seasonListSelector;
+    @Column(name = "backdrop_path_selector_cfg")
+    private String backdropPathSelector;
 }

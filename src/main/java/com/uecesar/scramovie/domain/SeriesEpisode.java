@@ -22,7 +22,7 @@ public class SeriesEpisode {
     private Integer seasonNumber;
     private Integer episodeNumber;
     private String title;
-    private String thumbnail;
+    private String backDropPath;
     
     @Column(nullable = false)
     private String url;

@@ -23,7 +23,7 @@ public class CrawlerService {
     private final BrowserService browserService;
 
     // TODO: Remove this limit before production
-    private static final int MAX_PAGES = 3;
+    private static final int MAX_PAGES = 1;
 
     public Set<String> crawlMovieLinks(ScrapingConfig config) {
         return crawlLinks(config);

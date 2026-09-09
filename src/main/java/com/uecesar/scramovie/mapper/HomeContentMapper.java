@@ -12,7 +12,7 @@ public class HomeContentMapper {
         return HomeContentDTO.builder()
                 .id(movie.getId())
                 .title(movie.getTitle())
-                .posterUrl(movie.getThumbnail())
+                .posterUrl(movie.getPoster())
                 .contentUrl(movie.getUrl())
                 .build();
     }
@@ -21,7 +21,7 @@ public class HomeContentMapper {
         return HomeContentDTO.builder()
                 .id(series.getId())
                 .title(series.getTitle())
-                .posterUrl(series.getThumbnail())
+                .posterUrl(series.getPoster())
                 .contentUrl(series.getUrl())
                 .build();
     }

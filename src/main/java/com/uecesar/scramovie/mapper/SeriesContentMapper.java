@@ -15,7 +15,7 @@ public class SeriesContentMapper {
                 .id(series.getId())
                 .title(series.getTitle())
                 .description(series.getDescription())
-                .thumbnail(series.getThumbnail())
+                .poster(series.getPoster())
                 .releaseYear(series.getReleaseYear())
                 .url(series.getUrl())
                 .genres(series.getGenres().stream().map(g -> new GenreDTO(g.getId(), g.getName())).collect(Collectors.toSet()))

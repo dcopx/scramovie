@@ -10,7 +10,7 @@ abstract class ContentDTO {
     private Long id;
     private String title;
     private String description;
-    private String thumbnail;
+    private String poster;
     private Integer releaseYear;
     private String url;
     private Set<GenreDTO> genres;
