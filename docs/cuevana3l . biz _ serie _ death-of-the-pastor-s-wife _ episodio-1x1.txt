@@ -1,310 +1,235 @@
-<body>
-    <div class="warning-marquee">
-        <div class="marquee-container">
-            <div class="marquee-text"><span>🚫 La próxima vez que busques Cuevana 3, podría estar bloqueado por tu
-                    proveedor de internet; infórmate sobre los nuevos dominios en nuestro <a
-                        href="https://discord.gg/2BufPb8Prr"
-                        style="color:#fff;font-weight:800;background-color:#5865f2;padding:5px 10px;border-radius:5px;display:inline-block;line-height:0"
-                        target="_blank"><img src="/image/DiscordMainLogo.svg" alt="Discord" title="Discord"
-                            width="90"></a></span></div>
+
+    <body>
+        <div class="warning-marquee">
+            <div class="marquee-container">
+                <div class="marquee-text">
+                    <span>🚫 La próxima vez que busques Cuevana 3, podría estar bloqueado por tu proveedor de internet;
+                        infórmate sobre los nuevos dominios en nuestro <a href="https://discord.gg/2BufPb8Prr"
+                            style="color:#fff;font-weight:800;background-color:#5865f2;padding:5px 10px;border-radius:5px;display:inline-block;line-height:0"
+                            target="_blank"><img src="/image/DiscordMainLogo.svg" alt="Discord" title="Discord"
+                                width="90"></a></span>
+                </div>
+            </div>
         </div>
-    </div>
-    <style>
-        .warning-marquee {
-            background-color: #edb709;
-            color: #000;
-            padding: 5px 0;
-        }
-
-        .marquee-container {
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .marquee-text {
-            display: inline-block;
-            padding-left: 100%;
-            animation: marquee 30s linear infinite;
-        }
-
-        .warning-marquee:hover .marquee-text {
-            animation-play-state: paused;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translate(0, 0);
+        <style>
+            .warning-marquee {
+                background-color: #edb709;
+                color: #000;
+                padding: 5px 0;
             }
 
-            100% {
-                transform: translate(-100%, 0);
+            .marquee-container {
+                width: 100%;
+                overflow: hidden;
+                white-space: nowrap;
             }
-        }
-    </style>
-    <header class="web-header-navigation">
-        <div class="web-container">
-            <div class="d-flex justify-content-space-between">
-                <div class="web-header-left-section d-flex align-items-center flex-grow-1"><a
-                        class="web-header-logo logo" href="https://cuevana3l.biz" data-instant=""><img
-                            class="logo-image" src="https://cuevana3l.biz/cuevana3.png" width="240" height="60"
-                            alt="Logo Cuevana 3" loading="eager"></a>
-                    <nav class="web-header-nav hide-lg">
-                        <ul class="web-header-nav-list d-flex align-items-center flex-nowrap gap-6">
-                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz"
-                                    data-instant=""><span>Inicio</span></a></li>
+
+            .marquee-text {
+                display: inline-block;
+                padding-left: 100%;
+                animation: marquee 30s linear infinite;
+            }
+
+            .warning-marquee:hover .marquee-text {
+                animation-play-state: paused;
+            }
+
+            @keyframes marquee {
+                0% {
+                    transform: translate(0, 0);
+                }
+
+                100% {
+                    transform: translate(-100%, 0);
+                }
+            }
+        </style>
+        <header class="web-header-navigation">
+            <div class="web-container">
+                <div class="d-flex justify-content-space-between">
+                    <div class="web-header-left-section d-flex align-items-center flex-grow-1">
+                        <a class="web-header-logo logo" href="https://cuevana3l.biz" data-instant=""><img
+                                class="logo-image" src="https://cuevana3l.biz/cuevana3.png" width="240" height="60"
+                                alt="Logo Cuevana 3" loading="eager"></a>
+                        <nav class="web-header-nav hide-lg">
+                            <ul class="web-header-nav-list d-flex align-items-center flex-nowrap gap-6">
+                                <li class="web-header-nav-item"><a href="https://cuevana3l.biz"
+                                        data-instant=""><span>Inicio</span></a></li>
+                                <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
+                                        data-instant=""><span>Películas</span></a></li>
+                                <li class="web-header-nav-item web-header-nav-item--submenu"><span>Explorar</span>
+                                    <ul class="web-header-nav-submenu">
+                                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/favoritos"
+                                                data-instant=""><span>Mis favoritos</span></a></li>
+                                        <li class="web-header-nav-item-divider"></li>
+                                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
+                                                data-instant=""><span>Películas</span></a></li>
+                                        <li class="web-header-nav-item"><a
+                                                href="https://cuevana3l.biz/peliculas?orden=tendencias"
+                                                data-instant=""><span>Destacadas</span></a></li>
+                                        <li class="web-header-nav-item-divider"></li>
+                                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series"
+                                                data-instant=""><span>Series</span></a></li>
+                                        <li class="web-header-nav-item"><a
+                                                href="https://cuevana3l.biz/series?orden=tendencias"
+                                                data-instant=""><span>Destacadas</span></a></li>
+                                        <li class="web-header-nav-item"><a
+                                                href="https://cuevana3l.biz/episodios/recientes"
+                                                data-instant=""><span>Episodios recientes</span></a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="web-header-right-section d-flex align-items-center flex-grow-0">
+                        <div class="web-header-actions-container d-flex align-items-center gap-3 hide-lg">
+                            <div class="web-header-actions-search">
+                                <form action="https://cuevana3l.biz/explorar" id="search-form">
+                                    <input id="keysss" name="s" type="search" placeholder="Buscar películas y series..."
+                                        autocomplete="off"><button id="search-submit" type="submit">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#007aff"
+                                            stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                                            class="css-i6dzq1">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg></button>
+                                </form>
+                            </div>
+                            <div class="web-header-actions-ad-toggle">
+                                <span class="ad-toggle-title">Anuncios</span><label class="ad-toggle-switch"><input
+                                        type="checkbox" class="adslider"
+                                        onchange="if (!window.__cfRLUnblockHandlers) return false; AdManager.handleSwitch(this)"
+                                        checked><span class="ad-toggle-slider"></span></label>
+                            </div>
+                        </div><span class="web-header-mobile-toggle show-lg"><i></i><i></i><i></i></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="web-header-mobile-navigation">
+            <div class="web-header-mobile-navigation-content">
+                <div class="web-header-actions-search">
+                    <form action="https://cuevana3l.biz/explorar" id="search-form">
+                        <input id="keysss" name="s" type="search" placeholder="Buscar películas y series..."
+                            autocomplete="off"><button id="search-submit" type="submit">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="#007aff" stroke-width="3"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg></button>
+                    </form>
+                </div>
+                <div class="web-header-actions-ad-toggle">
+                    <span class="ad-toggle-title">Anuncios</span><label class="ad-toggle-switch"><input type="checkbox"
+                            class="adslider"
+                            onchange="if (!window.__cfRLUnblockHandlers) return false; AdManager.handleSwitch(this)"
+                            checked><span class="ad-toggle-slider"></span></label>
+                </div>
+                <ul class="web-header-nav-list d-flex align-items-center flex-nowrap gap-6">
+                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz"
+                            data-instant=""><span>Inicio</span></a></li>
+                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
+                            data-instant=""><span>Películas</span></a></li>
+                    <li class="web-header-nav-item web-header-nav-item--submenu"><span>Explorar</span>
+                        <ul class="web-header-nav-submenu">
+                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz/favoritos"
+                                    data-instant=""><span>Mis favoritos</span></a></li>
+                            <li class="web-header-nav-item-divider"></li>
                             <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
                                     data-instant=""><span>Películas</span></a></li>
-                            <li class="web-header-nav-item web-header-nav-item--submenu"><span>Explorar</span>
-                                <ul class="web-header-nav-submenu">
-                                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz/favoritos"
-                                            data-instant=""><span>Mis favoritos</span></a></li>
-                                    <li class="web-header-nav-item-divider"></li>
-                                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
-                                            data-instant=""><span>Películas</span></a></li>
-                                    <li class="web-header-nav-item"><a
-                                            href="https://cuevana3l.biz/peliculas?orden=tendencias"
-                                            data-instant=""><span>Destacadas</span></a></li>
-                                    <li class="web-header-nav-item-divider"></li>
-                                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series"
-                                            data-instant=""><span>Series</span></a></li>
-                                    <li class="web-header-nav-item"><a
-                                            href="https://cuevana3l.biz/series?orden=tendencias"
-                                            data-instant=""><span>Destacadas</span></a></li>
-                                    <li class="web-header-nav-item"><a href="https://cuevana3l.biz/episodios/recientes"
-                                            data-instant=""><span>Episodios recientes</span></a></li>
-                                </ul>
-                            </li>
+                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas?orden=tendencias"
+                                    data-instant=""><span>Destacadas</span></a></li>
+                            <li class="web-header-nav-item-divider"></li>
+                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series"
+                                    data-instant=""><span>Series</span></a></li>
+                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series?orden=tendencias"
+                                    data-instant=""><span>Destacadas</span></a></li>
+                            <li class="web-header-nav-item"><a href="https://cuevana3l.biz/episodios/recientes"
+                                    data-instant=""><span>Episodios recientes</span></a></li>
                         </ul>
-                    </nav>
-                </div>
-                <div class="web-header-right-section d-flex align-items-center flex-grow-0">
-                    <div class="web-header-actions-container d-flex align-items-center gap-3 hide-lg">
-                        <div class="web-header-actions-search">
-                            <form action="https://cuevana3l.biz/explorar" id="search-form"><input id="keysss" name="s"
-                                    type="search" placeholder="Buscar películas y series..." autocomplete="off"><button
-                                    id="search-submit" type="submit"><svg viewBox="0 0 24 24" width="18" height="18"
-                                        stroke="#007aff" stroke-width="3" fill="none" stroke-linecap="round"
-                                        stroke-linejoin="round" class="css-i6dzq1">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    </svg></button></form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <script
+            type="text/javascript"> document.addEventListener('DOMContentLoaded', function () {const mobileNavContent = document.querySelector('.web-header-mobile-navigation-content'); const searchClone = document.querySelector('.web-header-actions-search').cloneNode(true); const adToggleClone = document.querySelector('.web-header-actions-ad-toggle').cloneNode(true); const navClone = document.querySelector('.web-header-nav ul').cloneNode(true); mobileNavContent.appendChild(searchClone); mobileNavContent.appendChild(adToggleClone); mobileNavContent.appendChild(navClone); document.querySelector('.web-header-mobile-toggle').addEventListener('click', () => {document.querySelector('.web-header-mobile-navigation').classList.toggle('is-active');}); document.querySelector('.web-header-mobile-toggle').addEventListener('click', function () {document.body.classList.toggle('web-header-mobile-toggle-on');});});</script>
+        <main>
+            <div class="title-detail-hero">
+                <div class="title-detail-hero-content web-container d-flex">
+                    <div class="title-detail-hero-details d-flex align-items-center">
+                        <figure class="poster">
+                            <img src="https://image.tmdb.org/t/p/w200/11rCh2E4SmdT06Qr9HsBrIftoHQ.jpg"
+                                alt="Ver Proyecto final" width="200" height="300" loading="eager">
+                        </figure>
+                        <div class="details">
+                            <h1 class="title">Serie Proyecto final</h1>
                         </div>
-                        <div class="web-header-actions-ad-toggle"><span class="ad-toggle-title">Anuncios</span><label
-                                class="ad-toggle-switch"><input type="checkbox" class="adslider"
-                                    onchange="if (!window.__cfRLUnblockHandlers) return false; AdManager.handleSwitch(this)"
-                                    checked=""><span class="ad-toggle-slider"></span></label></div>
-                    </div><span class="web-header-mobile-toggle show-lg"><i></i><i></i><i></i></span>
-                </div>
-            </div>
-        </div>
-    </header>
-    <div class="web-header-mobile-navigation">
-        <div class="web-header-mobile-navigation-content">
-            <div class="web-header-actions-search">
-                <form action="https://cuevana3l.biz/explorar" id="search-form"><input id="keysss" name="s" type="search"
-                        placeholder="Buscar películas y series..." autocomplete="off"><button id="search-submit"
-                        type="submit"><svg viewBox="0 0 24 24" width="18" height="18" stroke="#007aff" stroke-width="3"
-                            fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg></button></form>
-            </div>
-            <div class="web-header-actions-ad-toggle"><span class="ad-toggle-title">Anuncios</span><label
-                    class="ad-toggle-switch"><input type="checkbox" class="adslider"
-                        onchange="if (!window.__cfRLUnblockHandlers) return false; AdManager.handleSwitch(this)"
-                        checked=""><span class="ad-toggle-slider"></span></label></div>
-            <ul class="web-header-nav-list d-flex align-items-center flex-nowrap gap-6">
-                <li class="web-header-nav-item"><a href="https://cuevana3l.biz" data-instant=""><span>Inicio</span></a>
-                </li>
-                <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
-                        data-instant=""><span>Películas</span></a></li>
-                <li class="web-header-nav-item web-header-nav-item--submenu"><span>Explorar</span>
-                    <ul class="web-header-nav-submenu">
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/favoritos"
-                                data-instant=""><span>Mis favoritos</span></a></li>
-                        <li class="web-header-nav-item-divider"></li>
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas"
-                                data-instant=""><span>Películas</span></a></li>
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/peliculas?orden=tendencias"
-                                data-instant=""><span>Destacadas</span></a></li>
-                        <li class="web-header-nav-item-divider"></li>
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series"
-                                data-instant=""><span>Series</span></a></li>
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/series?orden=tendencias"
-                                data-instant=""><span>Destacadas</span></a></li>
-                        <li class="web-header-nav-item"><a href="https://cuevana3l.biz/episodios/recientes"
-                                data-instant=""><span>Episodios recientes</span></a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <script
-        type="text/javascript"> document.addEventListener('DOMContentLoaded', function () {const mobileNavContent = document.querySelector('.web-header-mobile-navigation-content'); const searchClone = document.querySelector('.web-header-actions-search').cloneNode(true); const adToggleClone = document.querySelector('.web-header-actions-ad-toggle').cloneNode(true); const navClone = document.querySelector('.web-header-nav ul').cloneNode(true); mobileNavContent.appendChild(searchClone); mobileNavContent.appendChild(adToggleClone); mobileNavContent.appendChild(navClone); document.querySelector('.web-header-mobile-toggle').addEventListener('click', () => {document.querySelector('.web-header-mobile-navigation').classList.toggle('is-active');}); document.querySelector('.web-header-mobile-toggle').addEventListener('click', function () {document.body.classList.toggle('web-header-mobile-toggle-on');});});</script>
-    <main>
-        <div class="web-container">
-            <div class="backdrop">
-                <div class="backdrop-info">
-                    <figure style="margin-bottom:15px"><img
-                            src="https://image.tmdb.org/t/p/w200/oTPcDA2YmCQuEH4OVQUg0cNZfKu.jpg"
-                            alt="Serie Earle Meets World - temporada 1 - capítulo 1" width="185" height="275"
-                            style="border-radius:5px" loading="eager"></figure>
-                    <h1 class="title"><a href="https://cuevana3l.biz/serie/earle-meets-world"><span>Earle Meets
-                                World</span></a> - <a
-                            href="https://cuevana3l.biz/serie/earle-meets-world/temporada-1"><span>Temporada
-                                1</span></a> - Episodio 1 <span class="release-year" style="color:inherit">(2026)</span>
-                    </h1>
-                </div>
-                <div class="backdrop-image">
-                    <figure><img src="https://image.tmdb.org/t/p/w1280/ln10msBQhKpGG4FPpxgozRRAyTg.jpg"
-                            alt="serie Earle Meets World" width="100%" loading="lazy"></figure>
-                </div>
-            </div>
-            <div class="episode-controls-player">
-                <div class="player" id="player">
-                    <ul class="tabs-video">
-                        <li class="tab-video-item">
-                            <div><img class="tab-item-image" src="https://cuevana3l.biz/image/cas.png">
-                                <div class="tab-item-name"> Castellano <div
-                                        style=" margin-top: 1px; text-transform: uppercase; font: 10px Avenir-Heavy,sans-serif; ">
-                                        Calidad · HD</div>
-                                </div>
-                                <div class="tab-item-dropdown"><svg xmlns="http://www.w3.org/2000/svg" width="15"
-                                        height="15" viewBox="0 0 20 20" fill="currentColor"
-                                        class="icon icon-chevron-down">
-                                        <path fill-rule="evenodd"
-                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                            clip-rule="evenodd"></path>
-                                    </svg></div>
-                            </div>
-                            <ul>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?token=1AkZRXgQGBRFVXVZD">
-                                    <span>Servidor Hyper</span><span>Reproducir</span></li>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?token=3Ak1YElYNFl1YRQNI">
-                                    <span>Servidor Nebula</span><span>Reproducir</span></li>
-                            </ul>
-                        </li>
-                        <li class="tab-video-item">
-                            <div><img class="tab-item-image" src="https://cuevana3l.biz/image/sub.png"
-                                    alt="audio premium">
-                                <div class="tab-item-name"> Multilenguaje [CC] <div
-                                        style=" margin-top: 1px; text-transform: uppercase; font: 10px Avenir-Heavy,sans-serif; ">
-                                        Premiere</div>
-                                </div>
-                                <div class="tab-item-dropdown"><svg xmlns="http://www.w3.org/2000/svg" width="15"
-                                        height="15" viewBox="0 0 20 20" fill="currentColor"
-                                        class="icon icon-chevron-down">
-                                        <path fill-rule="evenodd"
-                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                            clip-rule="evenodd"></path>
-                                    </svg></div>
-                            </div>
-                            <ul>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?v=aHR0cHM6Ly92c2VtYmVkLnJ1L2VtYmVkL3R2P3RtZGI9MzMwMzcxJnNlYXNvbj0xJmVwaXNvZGU9MSZkc19sYW5nPWVz">
-                                    <span> Servidor Goldmember </span><span>Reproducir</span></li>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?v=aHR0cHM6Ly92aWRsaW5rLnByby90di8zMzAzNzEvMS8xP3N1Yl9sYWJlbD1TcGFuaXNoJnByaW1hcnlDb2xvcj1mZmZmZmYmc2Vjb25kYXJ5Q29sb3I9ZmZmZmZmJmljb25Db2xvcj1mZmZmZmYmaWNvbnM9ZGVmYXVsdCZwbGF5ZXI9ancmdGl0bGU9ZmFsc2UmcG9zdGVyPXRydWUmYXV0b3BsYXk9dHJ1ZQ==">
-                                    <span> Servidor Death Star </span><span>Reproducir</span></li>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?v=aHR0cHM6Ly9wbGF5ZXIudmlkZWFzeS5uZXQvdHYvMzMwMzcxLzEvMQ==">
-                                    <span> Servidor Trinity </span><span>Reproducir</span></li>
-                                <li role="presentation"
-                                    data-server="https://tungtungsahur.cuevana3l.biz/?v=aHR0cHM6Ly92aWRhcGkueHl6L2VtYmVkL3R2LzMzMDM3MS8xLzE=">
-                                    <span> Servidor Mahoutokoro </span><span>Reproducir</span></li>
-                            </ul>
-                        </li>
-                    </ul>
-                    <style>
-                        .player-message-container {
-                            background-color: #edb709;
-                            color: #000;
-                            font-size: .875rem;
-                            position: relative;
-                        }
-
-                        .player-message-container:before {
-                            content: "";
-                            width: 0;
-                            height: 0;
-                            border-left: 5px solid transparent;
-                            border-right: 5px solid transparent;
-                            border-bottom: 5px solid #edb709;
-                            position: absolute;
-                            right: 1rem;
-                            top: -5px;
-                        }
-
-                        .player-message {
-                            text-align: left;
-                            padding: .5rem 1rem;
-                        }
-
-                        .player-message svg {
-                            width: 17px;
-                            vertical-align: sub;
-                            margin-right: .4em;
-                        }
-                    </style>
-                    <div class="row player-message-container">
-                        <div class="player-message"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
-                                <path
-                                    d="M15,3C8.373,3,3,8.373,3,15s5.373,12,12,12s12-5.373,12-12S21.627,3,15,3z M16.212,8l-0.2,9h-2.024l-0.2-9H16.212z M15.003,22.189c-0.828,0-1.323-0.441-1.323-1.182c0-0.755,0.494-1.196,1.323-1.196c0.822,0,1.316,0.441,1.316,1.196 C16.319,21.748,15.825,22.189,15.003,22.189z">
-                                </path>
-                            </svg> Algunos videos muestran ventanas emergentes o publicidad de juegos de azar. Te
-                            recomendamos cerrar o no interactuar con estos anuncios. </div>
                     </div>
-                    <div class="video">
-                        <div class="video-play"></div>
-                        <div class="video-sandbox"></div>
-                    </div>
+                    <div class="title-detail-hero-backdrop"></div>
+                </div>
+                <div class="title-detail-hero-background">
+                    <figure class="backdrop">
+                        <img src="https://image.tmdb.org/t/p/w1280/rc3Jy6sWFt7PDVGFqLjvo7tle13.jpg" loading="eager">
+                    </figure>
                 </div>
             </div>
-            <ul class="episode-controls">
-                <li class="disabled"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            viewBox="0 0 20 20" fill="currentColor" class="icon icon-chevron-left">
-                            <path fill-rule="evenodd"
-                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                                clip-rule="evenodd"></path>
-                        </svg> Anterior </span></li>
-                <li><a href="https://cuevana3l.biz/serie/earle-meets-world" class="episode-home"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"
-                            fill="currentColor" class="icon icon-home">
-                            <path
-                                d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z">
-                            </path>
-                        </svg></a></li>
-                <li><a href="https://cuevana3l.biz/serie/earle-meets-world/episodio-1x2" rel="next"> Siguiente <svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"
-                            fill="currentColor" class="icon icon-chevron-right">
-                            <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                        </svg></a></li>
-            </ul>
-            <div class="section">
-                <h2 class="subtitle">Elenco</h2>
-                <p>Alix Earle</p>
+            <div class="title-detail web-container">
+                <div class="section">
+                    <h2 class="subtitle">1 Temporadas <span class="separator"></span>
+                        <div id="favorite-button-container">
+                            <button class="favorite-btn not-favorited"><span class="icon-favorite">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                                    </svg></span><span class="add-to-favorite">Guardar en favoritos</span></button>
+                        </div>
+                    </h2>
+                    <ul bp="grid 2 3@sm 4@md 5@lg 6@xl gap@20" class="objects-lists">
+                        <li class="objects-item"><a href="https://cuevana3l.biz/serie/proyecto-final/temporada-1"><img
+                                    alt="poster temporada 1"
+                                    src="https://image.tmdb.org/t/p/w1280/kob1PrD9f41UBUIEgJ70vxG2OU0.jpg" width="60"
+                                    height="40" style="width:60px;height:40px" loading="eager">
+                                <div>
+                                    <p>Temporada <span>1</span></p>
+                                </div>
+                            </a></li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h2 class="subtitle">Resumen general</h2>
+                    <p>Nueva escuela, nuevo comienzo..., hasta que ciertos ataques en línea y un peligroso acercamiento
+                        con un compañero incitan una transformación en Tamara.</p>
+                </div>
+                <div class="section">
+                    <h2 class="subtitle">Año de estreno</h2>
+                    <p>La primera temporada fue publicada en el año 2026</p>
+                </div>
+                <div class="section">
+                    <h2 class="subtitle">Actores</h2>
+                    <p>Daniela Martínez Caballero, Tristán Maze, Isabella Tena, Virgilio Delgado, Ian Sparrowe, Flor
+                        Eduarda Gurrola, Ernesto Álvarez, Julio Casado</p>
+                </div>
+                <div class="section">
+                    <h2 class="subtitle">Categoría</h2>
+                    <p><a href="https://cuevana3l.biz/series?genero=drama" class="jump-link">Drama</a></p>
+                </div>
             </div>
-            <div class="section">
-                <h2 class="subtitle">Género</h2>
-                <p><a href="https://cuevana3l.biz/series?genero=reality" class="jump-link">Reality</a></p>
-            </div>
-        </div>
-        <script async="" src="/js/serie-player.js" type="text/javascript"></script>
-    </main>
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L8EHNL0D76" type="text/javascript"></script>
-    <script
-        type="text/javascript"> window.dataLayer = window.dataLayer || []; function gtag() {dataLayer.push(arguments)} gtag('js', new Date()); gtag('config', 'G-L8EHNL0D76')</script>
-    <script
-        type="text/javascript"> if ('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sw.js').then(registration => console.log('ServiceWorker registration successful')).catch(err => console.log('ServiceWorker registration failed: ', err));});} document.addEventListener('DOMContentLoaded', function () {if (typeof AdManager !== 'undefined') {const isActive = AdManager.checkStatus(); const toggleInputs = document.querySelectorAll('.ad-toggle-switch input'); toggleInputs.forEach(el => el.checked = isActive); if (isActive) {const s = document.createElement('script'); s.src = 'https://llvpn.com/tag.min.js'; s.dataset.zone = '10435815'; s.async = true; (document.body || document.documentElement).appendChild(s);} } })</script>
-    <script type="module"
-        src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495"
-        integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg=="
-        data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e699b49601b64abba16f1a43a2416c9e&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"
-        crossorigin="anonymous"></script>
-    <script src="https://llvpn.com/tag.min.js" data-zone="10435815" async=""></script>
-</body>
+            <script src="/js/favorites-manager.js" type="text/javascript"></script>
+            <script src="/js/favorite-button.js" type="text/javascript"></script>
+            <script
+                type="text/javascript"> const movieData = {id: 'proyecto-final', name: 'Proyecto final', poster: 'https://image.tmdb.org/t/p/w200/11rCh2E4SmdT06Qr9HsBrIftoHQ.jpg', type: 'tv'}; const buttonContainer = document.getElementById('favorite-button-container'); if (buttonContainer && typeof FavoriteButton !== 'undefined') {new FavoriteButton(buttonContainer, movieData);} </script>
+        </main>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-L8EHNL0D76" type="text/javascript"></script>
+        <script
+            type="text/javascript"> window.dataLayer = window.dataLayer || []; function gtag() {dataLayer.push(arguments)} gtag('js', new Date()); gtag('config', 'G-L8EHNL0D76')</script>
+        <script
+            type="text/javascript"> if ('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sw.js').then(registration => console.log('ServiceWorker registration successful')).catch(err => console.log('ServiceWorker registration failed: ', err));});} document.addEventListener('DOMContentLoaded', function () {if (typeof AdManager !== 'undefined') {const isActive = AdManager.checkStatus(); const toggleInputs = document.querySelectorAll('.ad-toggle-switch input'); toggleInputs.forEach(el => el.checked = isActive); if (isActive) {const s = document.createElement('script'); s.src = 'https://llvpn.com/tag.min.js'; s.dataset.zone = '10435815'; s.async = true; (document.body || document.documentElement).appendChild(s);} } })</script>
+        <script type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495"
+            integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg=="
+            data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e699b49601b64abba16f1a43a2416c9e&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"
+            crossorigin="anonymous"></script>
+        <script src="https://llvpn.com/tag.min.js" data-zone="10435815" async></script>
+    </body>

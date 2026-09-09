@@ -30,8 +30,6 @@ public class Movie {
     @Column(nullable = false, unique = true)
     private String url;
 
-    private Integer duration;
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
         name = "movie_genres",

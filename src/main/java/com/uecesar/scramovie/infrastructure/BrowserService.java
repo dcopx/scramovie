@@ -32,8 +32,9 @@ public class BrowserService {
         return getRenderedHtmlWithRetry(url, 3);
     }
 
-    private String getRenderedHtmlWithRetry(String url, int retries) {
+    private synchronized String getRenderedHtmlWithRetry(String url, int retries) {
         for (int i = 0; i < retries; i++) {
+            // Using synchronized block to create the page safely
             try (Page page = browser.newPage()) {
                 page.navigate(url);
                 page.waitForLoadState(LoadState.NETWORKIDLE);

@@ -20,4 +20,5 @@ public class SeriesEpisodeVideoSource {
 
     private String serverName;
     private String videoUrl;
+    private String language;
 }
